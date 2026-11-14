@@ -1,21 +1,107 @@
-## Menjalankan di Lokal (VS Code)
+# TelaLeaf
+
+**TelaLeaf** adalah aplikasi berbasis web untuk mendeteksi penyakit daun singkong menggunakan Deep Learning dengan arsitektur **MobileViTv2**.
+
+## Fitur
+
+- Deteksi penyakit daun singkong melalui unggah gambar.
+- Pengambilan gambar langsung menggunakan kamera.
+- Menampilkan hasil prediksi dan tingkat kepercayaan model.
+- Informasi gejala dan penanganan penyakit daun singkong.
+- Panduan penggunaan gambar untuk mendapatkan hasil deteksi yang optimal.
+
+## Kategori Klasifikasi
+
+Model dilatih untuk mengenali lima kategori:
+
+1. Bacterial Blight
+2. Brown Spot
+3. Green Mite
+4. Healthy
+5. Mosaic
+
+## Teknologi
+
+- Python
+- Flask
+- PyTorch
+- timm (MobileViTv2)
+- HTML, CSS, JavaScript
+
+## Instalasi dan Menjalankan Aplikasi
+
+**1. Clone repository**
 
 ```bash
-# 1. Buat virtual environment
-python -m venv venv atau py -3.11 -m venv venv
+git clone <URL-REPOSITORY>
+cd telaleaf
+```
 
-venv\Scripts\activate  atau .\venv\Scripts\Activate.ps1  # Windows
-source venv/bin/activate   # macOS/Linux
+**2. Buat virtual environment**
 
-# 2. install dependencies
+```bash
+py -3.11 -m venv venv
+```
+
+**3. Aktifkan virtual environment**
+
+Windows:
+
+```bash
+.\venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+**4. Install dependencies**
+
+```bash
 pip install -r requirements.txt
+```
 
-# 3. Letakkan file model hasil training
-  #Salin best_model.pth ke folder models/
+**5. Siapkan model**
 
-# 4.jalankan server
+Letakkan file `best_model.pth` di dalam folder `models/`.
+
+**6. Jalankan aplikasi**
+
+```bash
 python run.py
 ```
 
-Buka `http://127.0.0.1:5000` di browser.
+Buka browser dan akses:
 
+```text
+http://127.0.0.1:5000
+```
+
+## Struktur Repository
+
+```text
+telaleaf/
+├── backend/
+│   ├── app.py
+│   ├── config.py
+│   ├── model/
+│   └── utils/
+├── models/
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
+├── templates/
+├── run.py
+├── requirements.txt
+└── README.md
+```
+
+
+## Catatan
+
+- Python 3.11 direkomendasikan untuk menjalankan aplikasi.
+- File model `best_model.pth` diperlukan untuk menggunakan fitur deteksi.
+- Nama kelas mengikuti kategori pada dataset pelatihan. 
