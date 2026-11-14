@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Demo Deteksi - TelaLeaf{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="eyebrow eyebrow-pill">Demo Interaktif</span>
+    <h1>Demo Deteksi Penyakit Daun Singkong</h1>
+    <p>Unggah foto daun singkong atau gunakan kamera untuk melakukan analisis penyakit secara otomatis.</p>
+  </div>
+</section>
+
+<section class="examples-section">
+  <div class="container">
+    <div class="examples-heading">
+      <h2>Panduan Pengambilan Gambar</h2>
+      <p>Perhatikan contoh berikut agar hasil deteksi lebih akurat.</p>
+    </div>
+
+    <div class="examples-grid">
+      <div class="examples-col examples-good">
+        <h3><span class="examples-tag examples-tag-good">✓ Disarankan</span></h3>
+        <div class="examples-thumbs">
+          <figure>
+            <img src="{{ url_for('static', filename='images/examples/good-1.png') }}" alt="Contoh gambar daun yang disarankan" loading="lazy">
+            <figcaption>Pastikan satu daun menjadi objek utama pada gambar</figcaption>
+          </figure>
+          <figure>
+            <img src="{{ url_for('static', filename='images/examples/good-2.png') }}" alt="Contoh gambar daun yang disarankan" loading="lazy">
+            <figcaption>Gunakan pencahayaan yang terang dan merata</figcaption>
+          </figure>
+          <figure>
+            <img src="{{ url_for('static', filename='images/examples/good-3.png') }}" alt="Contoh gambar daun yang disarankan" loading="lazy">
+            <figcaption>Hindari objek lain yang dapat mengganggu proses deteksi</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="examples-col examples-bad">
+        <h3><span class="examples-tag examples-tag-bad">✕ Tidak Disarankan</span></h3>
+        <div class="examples-thumbs">
+          <figure>
+            <img src="{{ url_for('static', filename='images/examples/bad-1.png') }}" alt="Contoh gambar daun yang tidak disarankan" loading="lazy">
+            <figcaption>Gambar buram / tidak fokus</figcaption>
+          </figure>
+          <figure>
+            <img src="{{ url_for('static', filename='images/examples/bad-2.png') }}" alt="Contoh gambar daun yang tidak disarankan" loading="lazy">
+            <figcaption>Terlalu gelap / minim cahaya</figcaption>
+          </figure>
+          <figure>
+            <img src="{{ url_for('static', filename='images/examples/bad-3.png') }}" alt="Contoh gambar daun yang tidak disarankan" loading="lazy">
+            <figcaption>Terlalu banyak objek lain</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <div class="container demo-grid">
+
+    <div class="card upload-card">
+      <h2 class="card-title">Unggah Gambar</h2>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Seret dan lepas gambar, atau klik untuk memilih file">
+        <input type="file" id="file-input" accept=".png,.jpg,.jpeg" hidden>
+        <div class="dropzone-content" id="dropzone-content">
+          <div class="dropzone-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p class="dropzone-title">Seret &amp; Lepas gambar di sini</p>
+          <p class="dropzone-sub">atau klik untuk memilih file</p>
+        </div>
+        <img id="preview-image" class="preview-image" alt="Pratinjau gambar daun singkong" hidden>
+
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-tr"></span>
+        <span class="corner corner-bl"></span>
+        <span class="corner corner-br"></span>
+        <div class="scan-line"></div>
+        <div class="scan-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          Menganalisis…
+        </div>
+      </div>
+
+      <div class="upload-actions">
+        <button type="button" class="btn btn-primary" id="btn-upload">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Unggah Gambar
+        </button>
+        <button type="button" class="btn btn-outline" id="btn-camera">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Buka Kamera
+        </button>
+      </div>
+
+      <div class="upload-formats">
+        <span>Format didukung:</span>
+        <span class="chip">PNG</span>
+        <span class="chip">JPG</span>
+        <span class="chip">JPEG</span>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="btn-analyze" hidden>
+        Analisis Gambar
+      </button>
+    </div>
+
+    <div class="card result-card">
+      <h2 class="card-title">Hasil Analisis</h2>
+
+      <div id="result-empty" class="result-empty">
+        <div class="result-empty-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <p class="result-empty-title">Belum ada gambar yang dianalisis.</p>
+        <p class="result-empty-sub">Unggah gambar daun singkong untuk memulai analisis</p>
+      </div>
+
+      <div id="result-loading" class="result-loading" hidden>
+        <div class="spinner"></div>
+        <p>Menganalisis gambar…</p>
+      </div>
+
+      <div id="result-error" class="result-error" hidden>
+        <p id="result-error-text"></p>
+      </div>
+
+      <div id="result-content" class="result-content" hidden>
+        <img id="result-image" class="result-image" alt="Gambar yang dianalisis">
+
+        <div class="result-status">
+          <span id="result-status-dot" class="status-dot"></span>
+          <span id="result-status-text" class="status-text"></span>
+        </div>
+
+        <h3 id="result-disease-name" class="result-disease-name"></h3>
+
+        <div class="confidence-block">
+          <div class="confidence-label">
+            <span>Tingkat Kepercayaan</span>
+            <span id="confidence-value">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="confidence-bar" class="progress-bar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="result-detail">
+          <h4>Deskripsi</h4>
+          <p id="result-description"></p>
+        </div>
+
+        <div class="result-detail">
+          <h4>Gejala</h4>
+          <ul id="result-symptoms" class="result-list"></ul>
+        </div>
+
+        <div class="result-detail">
+          <h4>Cara Penanganan</h4>
+          <ul id="result-treatment" class="result-list"></ul>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-block" id="btn-reset">Analisis Ulang</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<video id="camera-stream" autoplay playsinline hidden></video>
+<canvas id="camera-canvas" hidden></canvas>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/demo.js') }}"></script>
+{% endblock %}

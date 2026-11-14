@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Tentang - TelaLeaf{% endblock %}
+
+{% block content %}
+<section class="tentang-section">
+  <div class="container tentang-grid">
+
+    <div class="tentang-col">
+      <h1>Tentang TelaLeaf</h1>
+      <p class="tentang-desc">
+        TelaLeaf merupakan aplikasi berbasis Artificial Intelligence yang dikembangkan sebagai
+        media deteksi penyakit daun singkong. Sistem ini memanfaatkan model deep learning
+        MobileViTv2 untuk membantu proses identifikasi penyakit secara cepat sehingga dapat
+        mendukung petani, peneliti, maupun orang awam dalam melakukan deteksi dini.
+      </p>
+
+      <div class="card model-info-card">
+        <h2 class="card-title">
+          <span class="card-title-icon">📜</span>
+          Informasi Model
+        </h2>
+        <dl class="model-info-list">
+          <div class="model-info-row">
+            <dt>Nama Model</dt>
+            <dd>MobileViTv2</dd>
+          </div>
+          <div class="model-info-row">
+            <dt>Framework</dt>
+            <dd>PyTorch</dd>
+          </div>
+          <div class="model-info-row">
+            <dt>Backend</dt>
+            <dd>Flask</dd>
+          </div>
+          <div class="model-info-row">
+            <dt>Input</dt>
+            <dd>Gambar Daun Singkong</dd>
+          </div>
+          <div class="model-info-row">
+            <dt>Output</dt>
+            <dd>Nama Penyakit &amp; Confidence Score</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="tentang-col">
+      <h2>Pengembang</h2>
+
+      <div class="card developer-card">
+        <div class="developer-header">
+          <div class="developer-avatar">
+            <span class="avatar-fallback">👤</span>
+            <img src="{{ url_for('static', filename='images/developer/profile.jpeg') }}" alt="Foto profil pengembang" class="avatar-img" onerror="this.remove()">
+          </div>
+          <div>
+            <h3 class="developer-name">Bella</h3>
+            <p class="developer-role">Machine Learning &amp; Web Developer Enthusiast</p>
+            
+          </div>
+        </div>
+
+        <p class="developer-bio">
+          Pengembang aplikasi TelaLeaf dengan fokus pada Computer Vision dan Deep Learning
+          untuk aplikasi pertanian pintar. 
+        </p>
+
+        <div class="developer-links">
+          <a href="https://www.linkedin.com/in/bella-tri-andhini/" class="chip-link">🔗 LinkedIn</a>
+          <a href="https://github.com/bellata21" class="chip-link">🗃️ GitHub</a>
+          <span class="chip-link">✉️ Email : andhinibellatri@gmail.com</span>
+        </div>
+      </div>
+
+      
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Informasi Penyakit Daun Singkong - TelaLeaf{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <h1>Informasi Penyakit Daun Singkong</h1>
+    <p>Pelajari karakteristik daun singkong sehat dan berbagai penyakit yang umum menyerang tanaman singkong.</p>
+  </div>
+</section>
+
+<section class="informasi-section">
+  <div class="container">
+    <div class="info-grid">
+      {% for key, d in diseases.items() %}
+      <article class="info-card" data-key="{{ key }}">
+        <div class="info-card-img status-{{ d.status_level }}">
+          <img src="{{ url_for('static', filename='images/diseases/' + d.image) }}" alt="{{ d.display_name }}" loading="lazy" onerror="this.remove()">
+          <span class="info-card-badge badge-{{ d.status_level }}">{{ d.category }}</span>
+        </div>
+        <div class="info-card-body">
+          <h3 class="info-card-title">
+            <span class="info-card-icon">{{ '🌿' if d.status_level == 'sehat' else ('🦠' if d.icon in ['bacteria'] else ('🐛' if d.icon == 'mite' else ('🔸' if d.icon == 'spot' else '🧬'))) }}</span>
+            {{ d.display_name }}
+          </h3>
+          <p class="info-card-desc">{{ d.description[:110] }}{% if d.description|length > 110 %}…{% endif %}</p>
+          <button type="button" class="btn btn-outline btn-block info-card-btn" data-open="{{ key }}">
+            Selengkapnya
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="info-modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="info-modal-close" aria-label="Tutup">✕</button>
+    <div id="info-modal-body"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script id="disease-data" type="application/json">
+{{ diseases | tojson }}
+</script>
+<script src="{{ url_for('static', filename='js/informasi.js') }}"></script>
+{% endblock %}

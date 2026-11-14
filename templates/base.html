@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}TelaLeaf - Deteksi Penyakit Daun Singkong{% endblock %}</title>
+<meta name="description" content="TelaLeaf membantu mengidentifikasi penyakit pada daun singkong secara cepat menggunakan Artificial Intelligence berbasis model MobileViT2.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="{{ url_for('beranda') }}" class="logo">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">Tela<span class="logo-accent">Leaf</span></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="{{ url_for('beranda') }}" class="nav-link {% if active_page == 'beranda' %}active{% endif %}">Beranda</a>
+      <a href="{{ url_for('demo') }}" class="nav-link {% if active_page == 'demo' %}active{% endif %}">Demo</a>
+      <a href="{{ url_for('informasi') }}" class="nav-link {% if active_page == 'informasi' %}active{% endif %}">Informasi</a>
+      <a href="{{ url_for('tentang') }}" class="nav-link {% if active_page == 'tentang' %}active{% endif %}">Tentang</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="{{ url_for('demo') }}" class="btn btn-primary">
+        Mulai Deteksi
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

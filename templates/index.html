@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}TelaLeaf - Deteksi Penyakit Daun Singkong Menggunakan AI{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text reveal">
+      <h1 class="hero-title">
+        Deteksi Penyakit Daun Singkong<br>
+        <span class="text-accent">Menggunakan</span> Kecerdasan Buatan
+      </h1>
+      <p class="hero-desc">
+       TelaLeaf membantu mengidentifikasi penyakit pada daun singkong melalui analisis citra menggunakan model MobileViTv2. Unggah foto daun atau gunakan kamera untuk memperoleh hasil deteksi secara cepat.
+      </p>
+
+      <div class="hero-cta">
+        <a href="{{ url_for('demo') }}" class="btn btn-primary btn-lg">
+          Mulai Deteksi
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="{{ url_for('informasi') }}" class="btn btn-outline btn-lg">Pelajari Lebih Lanjut</a>
+      </div>
+
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-visual-bg"></div>
+      <div class="hero-tag hero-tag-top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        MobileViTv2 AI
+      </div>
+
+      <div class="hero-frame">
+        <img src="{{ url_for('static', filename='images/hero/hero-leaf.jpg') }}" alt="Analisis daun singkong menggunakan AI" loading="eager">
+        <div class="hero-scan-line"></div>
+      </div>
+
+      <div class="hero-float-card hero-float-speed">
+        <p class="float-label">Kecepatan Analisis</p>
+        <p class="float-value">&lt; 10 dtk</p>
+      </div>
+
+      <div class="hero-float-card hero-float-done">
+        <span class="float-icon-check">✓</span>
+        <div>
+          <p class="float-title">Analisis Selesai</p>
+          <p class="float-sub">Akurasi Model 95,74%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-why reveal">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Mengapa TelaLeaf</span>
+      <h2>Solusi Deteksi Dini yang Andal</h2>
+      <p>TelaLeaf dikembangkan untuk membantu proses identifikasi penyakit daun singkong secara praktis melalui analisis citra digital.</p>
+    </div>
+
+  
+  </div>
+</section>
+{% endblock %}
