@@ -1,5 +1,6 @@
 /**
- demo.js — Mengelola proses unggah gambar, pengambilan foto melalui kamera, pengiriman gmbr untuk prediksi, serta menampilkan hasil analisi penyakit 
+ * demo.js — Mengelola proses unggah gambar, pengambilan foto melalui kamera,
+ * pengiriman gambar untuk prediksi, serta menampilkan hasil analisis penyakit
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -19,9 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const resultErrorText = document.getElementById("result-error-text");
   const resultContent = document.getElementById("result-content");
 
+  const MAX_FILE_SIZE = 4.3 * 1024 * 1024; 
+  const ALLOWED_TYPES = /^image\/(png|jpeg|jpg)$/i;
   let selectedFile = null;
 
-  
   // Helpers
   function showResultState(state) {
     resultEmpty.hidden = state !== "empty";
@@ -31,6 +33,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function setPreview(file) {
+    // 1. validasi format berkas
+    if (!file.type || !ALLOWED_TYPES.test(file.type)) {
+      fileInput.value = "";
+      resultErrorText.textContent =
+        "Format berkas tidak didukung. Gunakan gambar berformat PNG, JPG, atau JPEG.";
+      showResultState("error");
+      return;
+    }
+
+    // 2. Validasi ukuran berkas maksimal 
+    if (file.size > MAX_FILE_SIZE) {
+      fileInput.value = "";
+      resultErrorText.textContent =
+        "Ukuran gambar terlalu besar. Maksimal ukuran berkas adalah 4,3 MB.";
+      showResultState("error");
+      return;
+    }
+
     selectedFile = file;
     const url = URL.createObjectURL(file);
     previewImage.src = url;
@@ -107,6 +127,14 @@ document.addEventListener("DOMContentLoaded", () => {
         method: "POST",
         body: formData,
       });
+
+      if (response.status === 413) {
+        resultErrorText.textContent =
+          "Ukuran gambar terlalu besar. Maksimal ukuran berkas adalah 4,3 MB.";
+        showResultState("error");
+        return;
+      }
+
       const data = await response.json();
 
       if (!response.ok || !data.success) {
@@ -129,9 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  
-
-
   // Upload via klik / input file
   btnUpload.addEventListener("click", () => fileInput.click());
   dropzone.addEventListener("click", () => {
@@ -150,9 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-
-
-  // Drag & drop
+  // D n drop
   ["dragenter", "dragover"].forEach((evt) => {
     dropzone.addEventListener(evt, (e) => {
       e.preventDefault();
@@ -167,29 +190,50 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   dropzone.addEventListener("drop", (e) => {
     const file = e.dataTransfer.files && e.dataTransfer.files[0];
-    if (file && /image\/(png|jpeg|jpg)/.test(file.type)) {
+    if (file) {
       setPreview(file);
     }
   });
 
-
-
-  // Kamera
+  // Kamera dengan fitur putar kamera depan/belakang
   btnCamera.addEventListener("click", async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       alert("Kamera tidak didukung di perangkat/browser ini.");
       return;
     }
 
+    const currentFacingMode = "environment"; // mprioritas kamera belakang di HP
+
+    async function getCameraStream(facingMode, isSwitching = false) {
+      if (isSwitching) {
+        return await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { exact: facingMode } },
+        });
+      }
+      try {
+        return await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { exact: facingMode } },
+        });
+      } catch (e) {
+        // Fallback otomatis untuk perangkat satu kamera
+        return await navigator.mediaDevices.getUserMedia({
+          video: true,
+        });
+      }
+    }
+
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-      openCameraModal(stream);
+      const initialStream = await getCameraStream(currentFacingMode, false);
+      openCameraModal(initialStream, currentFacingMode, getCameraStream);
     } catch (err) {
       alert("Tidak dapat mengakses kamera. Pastikan izin kamera telah diberikan.");
     }
   });
 
-  function openCameraModal(stream) {
+  function openCameraModal(initialStream, initialFacingMode, getCameraStream) {
+    let activeStream = initialStream;
+    let facingMode = initialFacingMode;
+
     const overlay = document.createElement("div");
     overlay.className = "camera-modal-overlay";
     overlay.innerHTML = `
@@ -197,6 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <video autoplay playsinline></video>
         <div class="camera-modal-actions">
           <button type="button" class="btn btn-primary btn-block" id="btn-capture">Ambil Gambar</button>
+          <button type="button" class="btn btn-outline btn-block" id="btn-switch-camera">Putar Kamera</button>
           <button type="button" class="btn btn-outline btn-block" id="btn-cancel-camera">Batal</button>
         </div>
       </div>
@@ -204,12 +249,35 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(overlay);
 
     const video = overlay.querySelector("video");
-    video.srcObject = stream;
+    video.srcObject = activeStream;
+
+    function stopCurrentStream() {
+      if (activeStream) {
+        activeStream.getTracks().forEach((t) => t.stop());
+      }
+    }
 
     function closeModal() {
-      stream.getTracks().forEach((t) => t.stop());
+      stopCurrentStream();
       overlay.remove();
     }
+
+    // tombol ganti kamera depan / belakang
+    overlay.querySelector("#btn-switch-camera").addEventListener("click", async () => {
+      const targetMode = facingMode === "environment" ? "user" : "environment";
+      stopCurrentStream();
+
+      try {
+        activeStream = await getCameraStream(targetMode, true);
+        facingMode = targetMode;
+        video.srcObject = activeStream;
+      } catch (err) {
+        // Kembali ke kamera awal jika perangkat hanya memiliki satu kamera
+        activeStream = await getCameraStream(facingMode, false);
+        video.srcObject = activeStream;
+        alert("Perangkat ini tidak memiliki kamera kedua.");
+      }
+    });
 
     overlay.querySelector("#btn-cancel-camera").addEventListener("click", closeModal);
 
@@ -227,8 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
-  // Analisis & reset
+  // analisis & reset
   btnAnalyze.addEventListener("click", analyzeImage);
   btnReset.addEventListener("click", resetAll);
 });
