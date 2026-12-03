@@ -8,22 +8,30 @@
     <div class="tentang-col">
       <h1>Tentang TelaLeaf</h1>
       <p class="tentang-desc">
-        TelaLeaf merupakan aplikasi berbasis Artificial Intelligence yang dikembangkan sebagai
+        TelaLeaf merupakan aplikasi web berbasis Artificial Intelligence yang dikembangkan sebagai
         media deteksi penyakit daun singkong. Sistem ini memanfaatkan model deep learning
-        MobileViTv2 untuk membantu proses identifikasi penyakit secara cepat sehingga dapat
-        mendukung petani, peneliti, maupun orang awam dalam melakukan deteksi dini.
+        untuk untuk mengklasifikasikan lima kondisi daun beserta informasi gejala dan langkah penanganannya.
+
       </p>
 
       <div class="card model-info-card">
         <h2 class="card-title">
-          <span class="card-title-icon">📜</span>
           Informasi Model
         </h2>
         <dl class="model-info-list">
           <div class="model-info-row">
-            <dt>Nama Model</dt>
+            <dt>Arsitektur Model</dt>
             <dd>MobileViTv2</dd>
           </div>
+          <div class="model-info-row">
+            <dt>Dataset</dt>
+            <dd>Cassava Leaf Disease by Olaide Gabriel</dd>
+          </div>
+          <div class="model-info-row">
+            <dt>Performa Data Uji</dt>
+            <dd>Akurasi 95,74% &bull; Macro F1 95,79%</dd>
+          </div>
+          
           <div class="model-info-row">
             <dt>Framework</dt>
             <dd>PyTorch</dd>
@@ -33,12 +41,8 @@
             <dd>Flask</dd>
           </div>
           <div class="model-info-row">
-            <dt>Input</dt>
-            <dd>Gambar Daun Singkong</dd>
-          </div>
-          <div class="model-info-row">
-            <dt>Output</dt>
-            <dd>Nama Penyakit &amp; Confidence Score</dd>
+            <dt>Batasan Sistem</dt>
+            <dd>Klasifikasi terbatas pada 5 kategori daun singkong</dd>
           </div>
         </dl>
       </div>
@@ -61,8 +65,7 @@
         </div>
 
         <p class="developer-bio">
-          Pengembang aplikasi TelaLeaf dengan fokus pada Computer Vision dan Deep Learning
-          untuk aplikasi pertanian pintar. 
+          Pengembang aplikasi TelaLeaf dengan fokus pada Computer Vision dan Deep Learning sebagai bagian dari penelitian tugas akhir menggunakan arsitektur MobileViTv2. 
         </p>
 
         <div class="developer-links">

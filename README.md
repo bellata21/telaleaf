@@ -40,7 +40,7 @@ cd telaleaf
 **2. Buat virtual environment**
 
 ```bash
-py -3.11 -m venv venv
+py -3.12 -m venv venv
 ```
 
 **3. Aktifkan virtual environment**

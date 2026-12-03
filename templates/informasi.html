@@ -19,10 +19,7 @@
           <span class="info-card-badge badge-{{ d.status_level }}">{{ d.category }}</span>
         </div>
         <div class="info-card-body">
-          <h3 class="info-card-title">
-            <span class="info-card-icon">{{ '🌿' if d.status_level == 'sehat' else ('🦠' if d.icon in ['bacteria'] else ('🐛' if d.icon == 'mite' else ('🔸' if d.icon == 'spot' else '🧬'))) }}</span>
-            {{ d.display_name }}
-          </h3>
+          
           <p class="info-card-desc">{{ d.description[:110] }}{% if d.description|length > 110 %}…{% endif %}</p>
           <button type="button" class="btn btn-outline btn-block info-card-btn" data-open="{{ key }}">
             Selengkapnya

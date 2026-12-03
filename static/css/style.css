@@ -1,7 +1,7 @@
 :root {
   /* Warna utama */
   --color-white: #FFFFFF;
-  --color-primary: #4CAF50;     
+  --color-primary: #2E7D32;     
   --color-primary-dark: #2E7D32; 
   --color-primary-light: #E8F5E9;
   --color-primary-lighter: #F3FAF3;
@@ -1074,20 +1074,7 @@ body { animation: page-fade-in 0.5s ease; }
   z-index: 1;
 }
 
-/* tombol agar ada  efek shine saat hover */
-.btn { position: relative; overflow: hidden; }
-.btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -60%;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.55s ease;
-}
-.btn:hover::after { left: 130%; }
+
 
 /* Logo*/
 .logo-icon { transition: transform var(--transition); }
