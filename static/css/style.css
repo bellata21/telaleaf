@@ -310,9 +310,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .float-title { margin: 0; font-weight: 600; font-size: 0.88rem; }
 .float-sub { margin: 0; font-size: 0.8rem; color: var(--color-primary-dark); font-weight: 600; }
 
-/* =========================================================
+
+
+/* ===================================
    Section heading (reusable)
-   ========================================================= */
+   ========================================== */
 .eyebrow {
   display: inline-block;
   font-size: 0.8rem;
@@ -338,34 +340,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .section-heading h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .section-heading p { color: var(--color-gray); }
 
-.section-why { padding: 40px 0 100px; }
 
-.why-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-}
-.why-card {
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 28px 22px;
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-.why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: transparent; }
-.why-icon {
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  border-radius: var(--radius-sm);
-  background: var(--color-primary-light);
-  margin-bottom: 16px;
-}
-.why-card h3 { font-size: 1.05rem; }
-.why-card p { font-size: 0.92rem; color: var(--color-gray); margin: 0; }
 
 /* =============================================
    Page hero (Demo / Informasi)
@@ -410,7 +385,72 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   gap: 26px;
   align-items: start;
 }
+/* Contoh gambar disarankan/ tidak disarankan*/
+.examples-section { padding: 40px 0 8px; }
 
+.examples-heading { text-align: center; max-width: 560px; margin: 0 auto 28px; }
+.examples-heading h2 { font-size: 1.4rem; }
+.examples-heading p { color: var(--color-gray); margin: 0; }
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.examples-col h3 { margin-bottom: 14px; }
+.examples-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+.examples-tag-good { background: var(--color-green-bg); color: var(--color-primary-dark); }
+.examples-tag-bad { background: var(--color-red-bg); color: var(--color-red); }
+
+.examples-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.examples-thumbs figure {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  background: var(--color-white);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.examples-good .examples-thumbs figure:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+.examples-bad .examples-thumbs figure:hover {
+  border-color: var(--color-red);
+  box-shadow: var(--shadow-sm);
+}
+.examples-thumbs img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+.examples-thumbs figcaption {
+  font-size: 0.76rem;
+  color: var(--color-gray);
+  padding: 8px 8px 10px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+@media (max-width: 720px) {
+  .examples-grid { grid-template-columns: 1fr; }
+}
+
+/**/
 .dropzone {
   position: relative;
   border: 2px dashed var(--color-secondary-light-green);
@@ -592,9 +632,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 video#camera-stream, canvas#camera-canvas { display: none; }
 
-/* =========================================================
-   Camera modal
-   ========================================================= */
+/* Camera modal*/
 .camera-modal-overlay {
   position: fixed;
   inset: 0;
@@ -741,17 +779,45 @@ video#camera-stream, canvas#camera-canvas { display: none; }
   background: var(--color-primary-light);
   font-size: 1rem;
 }
-.model-info-list { margin-top: 16px; }
+.model-info-list {
+  margin-top: 16px;
+}
+
 .model-info-row {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+  column-gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid var(--color-border);
   font-size: 0.92rem;
 }
-.model-info-row:last-child { border-bottom: none; }
-.model-info-row dt { color: var(--color-gray); font-weight: 500; }
-.model-info-row dd { margin: 0; color: var(--color-primary-dark); font-weight: 600; }
+
+.model-info-row:last-child {
+  border-bottom: none;
+}
+
+.model-info-row dt {
+  color: var(--color-gray);
+  font-weight: 500;
+}
+
+.model-info-row dd {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .model-info-row {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    column-gap: 10px;
+    font-size: 0.86rem;
+  }
+}
 
 .developer-card { display: flex; flex-direction: column; gap: 18px; }
 .developer-header { display: flex; gap: 16px; align-items: flex-start; }
@@ -812,29 +878,7 @@ video#camera-stream, canvas#camera-canvas { display: none; }
 .feature-mini-title { margin: 0; font-weight: 600; font-size: 0.9rem; }
 .feature-mini-sub { margin: 0; font-size: 0.8rem; color: var(--color-gray); }
 
-/* =========================================================
-   Footer
-   ========================================================= */
-.site-footer {
-  border-top: 1px solid var(--color-border);
-  padding: 32px 0;
-  background: var(--color-gray-light);
-}
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.footer-nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.footer-nav a {
-  font-size: 0.9rem;
-  color: var(--color-gray-dark);
-  font-weight: 500;
-}
-.footer-nav a:hover { color: var(--color-primary-dark); }
-.footer-copy { margin: 0; font-size: 0.85rem; color: var(--color-gray); }
+
 
 /* ========================================================
    Scroll reveal animation
@@ -1000,82 +1044,15 @@ video#camera-stream, canvas#camera-canvas { display: none; }
   }
 }
 
-/* =====================================================
-   Hero scan line 
-*/
-.hero-scan-line {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  top: 8%;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, #C8F7C5 20%, #FFFFFF 50%, #C8F7C5 80%, transparent);
-  box-shadow: 0 0 14px 3px rgba(165, 240, 170, 0.9);
-  animation: scan-move 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  z-index: 2;
-}
+
 
 @media (prefers-reduced-motion: reduce) {
   .hero-scan-line { animation: none; }
 }
 
 /* ============================================
-   polish umum —gradient text, glow, shine, kedalaman visual
+   polish umum 
 */
-body { animation: page-fade-in 0.5s ease; }
-@keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
-
-/* aksen gradien di teks pnting */
-.text-accent {
-  background: linear-gradient(120deg, var(--color-primary) 20%, var(--color-primary-dark) 60%, #1B5E20 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.logo-accent {
-  background: linear-gradient(120deg, var(--color-primary), var(--color-primary-dark));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* blob dekoratif lembut di background  */
-.section-why, .demo-section, .tentang-section, .page-hero {
-  position: relative;
-  overflow: hidden;
-}
-.section-why::before, .tentang-section::before {
-  content: "";
-  position: absolute;
-  top: -120px;
-  right: -120px;
-  width: 360px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(76, 175, 80, 0.10), transparent 70%);
-  border-radius: 50%;
-  z-index: 0;
-  pointer-events: none;
-}
-.demo-section::before {
-  content: "";
-  position: absolute;
-  bottom: -140px;
-  left: -140px;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(165, 214, 167, 0.22), transparent 70%);
-  border-radius: 50%;
-  z-index: 0;
-  pointer-events: none;
-}
-.section-why .container, .tentang-section .container, .demo-section .container {
-  position: relative;
-  z-index: 1;
-}
-
-
-
 /* Logo*/
 .logo-icon { transition: transform var(--transition); }
 .logo:hover .logo-icon { transform: rotate(-8deg) scale(1.06); }
@@ -1156,24 +1133,9 @@ body { animation: page-fade-in 0.5s ease; }
 ::-webkit-scrollbar-thumb { background: var(--color-secondary-light-green); border-radius: 999px; border: 2px solid var(--color-gray-light); }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
 
-/* Link footer & nav */
-.footer-nav a { position: relative; }
-.footer-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 100%;
-  bottom: -4px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));
-  transition: right 0.25s ease;
-}
-.footer-nav a:hover::after { right: 0; }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn::after, .status-dot::after, .status-dot-online::after, .progress-bar::after { animation: none; }
-}
 
-/* kartu mengambang di hero */
+/* kartu gerak di hero */
 .hero-float-speed { animation: float-y 3.4s ease-in-out infinite; }
 .hero-float-done { animation: float-y 3.4s ease-in-out infinite 0.4s; }
 .hero-tag { animation: float-y 3.4s ease-in-out infinite 0.2s; }
@@ -1182,85 +1144,7 @@ body { animation: page-fade-in 0.5s ease; }
   50% { transform: translateY(-7px); }
 }
 
-/* Ikan "why-card"*/
-.why-icon { transition: transform var(--transition), background var(--transition); }
-.why-card:hover .why-icon {
-  transform: scale(1.08) rotate(-4deg);
-  background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light-green));
-}
 
-/* Judul section: aksen garis gradient kecil di bawah eyebrow */
-.section-heading { position: relative; }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-float-speed, .hero-float-done, .hero-tag { animation: none; }
-}
 
-/* =====================================
-   Contoh gambar disarankan/ tidak disarankan
- */
-.examples-section { padding: 40px 0 8px; }
 
-.examples-heading { text-align: center; max-width: 560px; margin: 0 auto 28px; }
-.examples-heading h2 { font-size: 1.4rem; }
-.examples-heading p { color: var(--color-gray); margin: 0; }
-
-.examples-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-}
-
-.examples-col h3 { margin-bottom: 14px; }
-.examples-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 999px;
-}
-.examples-tag-good { background: var(--color-green-bg); color: var(--color-primary-dark); }
-.examples-tag-bad { background: var(--color-red-bg); color: var(--color-red); }
-
-.examples-thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.examples-thumbs figure {
-  margin: 0;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 2px solid var(--color-border);
-  background: var(--color-white);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-}
-.examples-good .examples-thumbs figure:hover {
-  border-color: var(--color-primary);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-sm);
-}
-.examples-bad .examples-thumbs figure:hover {
-  border-color: var(--color-red);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-sm);
-}
-.examples-thumbs img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-}
-.examples-thumbs figcaption {
-  font-size: 0.76rem;
-  color: var(--color-gray);
-  padding: 8px 8px 10px;
-  text-align: center;
-  line-height: 1.3;
-}
-
-@media (max-width: 720px) {
-  .examples-grid { grid-template-columns: 1fr; }
-}
